@@ -117,21 +117,23 @@ const getSpiralSquares = (count) => {
   return { squares, viewBox }
 }
 
-// Helper to layout recursion tree nodes and links symmetrically
+// Helper to layout recursion tree nodes proportional to leaf count so branches never overlap
 const computeTreeLayout = (n, width = 800, height = 350) => {
   const nodes = []
   const links = []
   const maxDepth = n
   const levelHeight = height / (maxDepth + 1 || 1)
+  const padX = 28
+  const minLeafGap = 38
+  let leafIndex = 0
 
-  function layoutNode(valN, path = 'root', depth = 0, xMin = 0, xMax = width) {
-    const x = (xMin + xMax) / 2
+  function layoutNode(valN, path = 'root', depth = 0) {
     const y = 40 + depth * levelHeight
 
     const node = {
       id: path,
       n: valN,
-      x,
+      x: 0,
       y,
     }
     nodes.push(node)
@@ -140,29 +142,40 @@ const computeTreeLayout = (n, width = 800, height = 350) => {
       const leftPath = path + '-L'
       const rightPath = path + '-R'
 
-      const leftChild = layoutNode(valN - 1, leftPath, depth + 1, xMin, x)
-      const rightChild = layoutNode(valN - 2, rightPath, depth + 1, x, xMax)
+      const leftChild = layoutNode(valN - 1, leftPath, depth + 1)
+      const rightChild = layoutNode(valN - 2, rightPath, depth + 1)
+      node.x = (leftChild.x + rightChild.x) / 2
 
       links.push({
         id: `${path}->${leftPath}`,
-        source: { x, y },
-        target: { x: leftChild.x, y: leftChild.y },
+        source: node,
+        target: leftChild,
         childId: leftPath,
       })
 
       links.push({
         id: `${path}->${rightPath}`,
-        source: { x, y },
-        target: { x: rightChild.x, y: rightChild.y },
+        source: node,
+        target: rightChild,
         childId: rightPath,
       })
+    } else {
+      node.x = leafIndex++
     }
 
     return node
   }
 
   layoutNode(n)
-  return { nodes, links }
+  const treeWidth = Math.max(width, (leafIndex - 1) * minLeafGap + padX * 2)
+  const usableWidth = treeWidth - padX * 2
+  const maxIdx = Math.max(1, leafIndex - 1)
+  nodes.forEach((node) => {
+    node.x =
+      leafIndex <= 1 ? treeWidth / 2 : padX + (node.x / maxIdx) * usableWidth
+  })
+
+  return { nodes, links, width: treeWidth }
 }
 
 export const CanvasFibonacci = ({ currentStep, inputLimit }) => {
@@ -207,7 +220,11 @@ export const CanvasFibonacci = ({ currentStep, inputLimit }) => {
   }, [spiralCount])
 
   // Tree layout calculations
-  const { nodes: treeNodes, links: treeLinks } = useMemo(() => {
+  const {
+    nodes: treeNodes,
+    links: treeLinks,
+    width: treeWidth,
+  } = useMemo(() => {
     return computeTreeLayout(n)
   }, [n])
 
@@ -352,8 +369,9 @@ export const CanvasFibonacci = ({ currentStep, inputLimit }) => {
               >
                 <div className="w-full overflow-x-auto overflow-y-hidden select-none">
                   <svg
-                    viewBox="0 0 800 350"
-                    className="w-full min-w-[700px] h-[350px]"
+                    viewBox={`0 0 ${treeWidth} 350`}
+                    style={{ minWidth: `${Math.max(700, treeWidth)}px` }}
+                    className="w-full h-[350px]"
                   >
                     {/* Render connection branch lines */}
                     {treeLinks.map((link) => (
