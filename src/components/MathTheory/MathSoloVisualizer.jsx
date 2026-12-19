@@ -410,7 +410,7 @@ export const MathSoloVisualizer = () => {
                   value={fibLimit}
                   onChange={(e) =>
                     setFibLimit(
-                      Math.min(8, Math.max(2, Number(e.target.value)))
+                      Math.min(8, Math.max(2, Math.floor(e.target.value)))
                     )
                   }
                   className="w-full rounded-xl border border-slate-700 bg-slate-800 px-4 py-2.5 text-white outline-none focus:border-cyan-500 text-sm"
