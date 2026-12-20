@@ -633,11 +633,30 @@ export default function ChallengeVisualizer() {
           </label>
         </div>
       </div>
+      {/* Beginner Scoring Guide */}
+    <div className="mb-4 rounded-xl bg-slate-950/60 border border-cyan-500/20 p-4 text-xs sm:text-sm text-slate-300">
+      <h4 className="font-bold text-cyan-300 mb-2"></h4>
+
+</div>
+
 
       {/* Main Challenge Card */}
       <div className="rounded-3xl border border-slate-700/80 bg-slate-900/60 p-6 sm:p-8 shadow-2xl relative overflow-hidden backdrop-blur-xl">
         <div className="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-cyan-500 via-purple-500 to-pink-500 opacity-60 rounded-t-3xl" />
-
+      {/* Beginner Scoring Guide */}
+<div className="mb-4 rounded-xl bg-slate-950/60 border border-cyan-500/20 p-4 text-xs sm:text-sm text-slate-300">
+  <h4 className="font-bold text-cyan-300 mb-2">
+    💡 How Scoring Works
+  </h4>
+  <ul className="space-y-1">
+    <li>• Correct answer: 10 base points</li>
+    <li>• 3 correct in a row: 1.5× multiplier</li>
+    <li>• 5 correct in a row: 2× multiplier</li>
+    <li>• 8 correct in a row: 3× multiplier</li>
+    <li>• Answer faster to earn up to 10 bonus points</li>
+    <li>• Wrong answers reset your streak</li>
+  </ul>
+</div>
         {/* Scoreboard Header */}
         <div className="flex flex-wrap items-center justify-between gap-4 mb-6">
           <div className="flex flex-wrap items-center gap-3">
@@ -774,6 +793,7 @@ export default function ChallengeVisualizer() {
             </SyntaxHighlighter>
           </div>
         )}
+
 
         {/* MCQ Option Buttons */}
         <div className="flex flex-col gap-3 mt-4">
