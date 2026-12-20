@@ -241,6 +241,18 @@ const runFloydWarshallVisualization = (currentGrid, startPos, endPos) => {
       }
     }
   }
+    if (startIdx !== undefined) {
+    for (let j = 0; j < N; j++) {
+      if (
+        j !== startIdx &&
+        dist[startIdx * N + j] !== INF &&
+        !visitedSet.has(j)
+      ) {
+        visitedSet.add(j)
+        visitedOrder.push(nodes[j])
+      }
+    }
+  }
 
   const distances = {}
   if (startIdx !== undefined) {
