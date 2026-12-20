@@ -747,6 +747,22 @@ export default function BinaryHeapIV() {
               </span>
             )}
           </div>
+
+          {/* Legend */}
+          <div className="flex flex-wrap items-center gap-4 text-[11px] font-mono text-slate-400 border-t border-slate-800/80 pt-3">
+            <span className="flex items-center gap-1.5">
+              <span className="w-3 h-3 rounded-sm bg-slate-800 border border-slate-700 inline-block" />
+              Default
+            </span>
+            <span className="flex items-center gap-1.5">
+              <span className="w-3 h-3 rounded-sm bg-cyan-600/80 border border-cyan-400 inline-block" />
+              Active (inserted / extracted / satisfied)
+            </span>
+            <span className="flex items-center gap-1.5">
+              <span className="w-3 h-3 rounded-sm bg-amber-600/80 border border-amber-400 inline-block" />
+              Compared / swapped
+            </span>
+          </div>
         </div>
       </div>
     </div>
