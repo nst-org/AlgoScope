@@ -1105,6 +1105,10 @@ export default function GridComparisonMode() {
           pathStates={pathStates}
         />
       </div>
+      <p className="mt-2 text-center text-xs text-slate-400">
+        On this grid, each move costs 1. A path through 5 cells has a Path Cost
+        of 4 because you start on the first cell.
+      </p>
 
       <AnimatePresence>
         {winner && (
