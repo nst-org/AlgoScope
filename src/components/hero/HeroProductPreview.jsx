@@ -16,7 +16,10 @@ const BT_ROWS = 5
 const BT_CELL = 18
 const BT_W = BT_COLS * BT_CELL
 const BT_H = BT_ROWS * BT_CELL
-/** Walls avoid the scripted explore + solution routes */
+/**
+ * Walls avoid the scripted explore + solution routes.
+ * Coordinates use zero-based [col, row] format (e.g. '3,2' = column 3, row 2).
+ */
 const BT_WALLS = new Set(['3,2', '0,3', '2,4'])
 const BT_START = [0, 0]
 const BT_END = [7, 4]
